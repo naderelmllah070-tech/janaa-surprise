@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مفاجأة لجنة ❤️</title>
+    <style>
+        body { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            background-color: #ffe6e6; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            margin: 0;
+        }
+        h1 { 
+            color: #ff4d4d; 
+            font-size: 2.5rem; 
+            text-align: center; 
+            margin-bottom: 40px;
+            padding: 0 20px;
+        }
+        .buttons-container { 
+            position: relative; 
+            width: 300px; 
+            height: 100px; 
+        }
+        button { 
+            padding: 15px 30px; 
+            font-size: 20px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            border: none; 
+            border-radius: 10px; 
+            transition: 0.2s;
+        }
+        #yes-btn { 
+            background-color: #ff4d4d; 
+            color: white; 
+            position: absolute; 
+            right: 20px; 
+        }
+        #yes-btn:hover { 
+            background-color: #ff1a1a; 
+            transform: scale(1.1); 
+        }
+        #no-btn { 
+            background-color: #888; 
+            color: white; 
+            position: absolute; 
+            left: 20px; 
+        }
+    </style>
+</head>
+<body>
+
+    <h1>أنتي موافقة تكملي حياتك معايا يا جنة؟ 💍❤️</h1>
+    
+    <div class="buttons-container">
+        <button id="yes-btn" onclick="alert('وأنا بوعدك إني هخليكي أسعد واحدة في الدنيا ❤️')">أكيد موافقة</button>
+        <button id="no-btn">لا</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const container = document.querySelector('.buttons-container');
+        
+        noBtn.addEventListener('mouseover', () => {
+            // حساب أبعاد عشوائية عشان الزرار يهرب في الشاشة كلها
+            const randomX = Math.floor(Math.random() * (window.innerWidth - 100)) - (window.innerWidth / 2) + 50; 
+            const randomY = Math.floor(Math.random() * (window.innerHeight - 100)) - (window.innerHeight / 2) + 50;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+    </script>
+
+</body>
+</html>
